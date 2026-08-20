@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Selected Work</title>
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+    <!-- ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+
+    <style>
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f7f7f5;
+            color: #111;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================================
+           SECTION
+        ========================================= */
+
+        .work-section {
+            position: relative;
+            height: 700vh;
+        }
+
+
+        /* =========================================
+           STICKY CONTAINER
+        ========================================= */
+
+        .work-sticky {
+            position: sticky;
+            top: 0;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 42px 5vw;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .work-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            position: relative;
+            z-index: 20;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.18em;
+
+            color: #777;
+        }
+
+        .header-right {
+            width: 220px;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            color: #777;
+        }
+
+
+        /* =========================================
+           HUGE TITLE
+        ========================================= */
+
+        .work-title {
+            position: absolute;
+
+            left: 5vw;
+            top: 115px;
+
+            z-index: 1;
+
+            font-size: clamp(60px,
+                    9vw,
+                    145px);
+
+            line-height: .82;
+
+            font-weight: 400;
+
+            letter-spacing: -.075em;
+
+            pointer-events: none;
+        }
+
+        .work-title span {
+            display: block;
+        }
+
+
+        /* =========================================
+           VIDEO AREA
+        ========================================= */
+
+        .video-area {
+
+            position: absolute;
+
+            left: 50%;
+            top: 54%;
+
+            width: min(78vw, 1200px);
+
+            height: min(68vh, 700px);
+
+            transform:
+                translate(-50%, -50%);
+
+            overflow: hidden;
+        }
+
+
+        /* =========================================
+           VIDEO SLIDES
+        ========================================= */
+
+        .video-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 3px;
+            opacity: 0;
+            transform: translateX(110%) scale(.94);
+            filter: blur(8px);
+            z-index: 1;
+            background: #111;
+        }
+
+        .video-slide.active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            filter: blur(0);
+            z-index: 5;
+        }
+
+        .video-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        /* =========================================
+           DARK GRADIENT
+        ========================================= */
+
+        .video-gradient {
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(to bottom,
+                    rgba(0, 0, 0, .02),
+                    rgba(0, 0, 0, .1));
+
+            pointer-events: none;
+
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           WATCH CURSOR
+        ========================================= */
+
+        .watch-cursor {
+
+            position: fixed;
+
+            width: 82px;
+            height: 82px;
+
+            border-radius: 50%;
+
+            background: #fff;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .14em;
+
+            pointer-events: none;
+
+            z-index: 999;
+
+            transform:
+                translate(-50%, -50%) scale(0);
+
+            transition:
+                transform .35s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .video-area:hover~.watch-cursor {
+            transform:
+                translate(-50%, -50%) scale(1);
+        }
+
+
+        /* =========================================
+           PROJECT INFO
+        ========================================= */
+
+        .project-info {
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: 48px;
+
+            width: min(78vw, 1200px);
+
+            transform: translateX(-50%);
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-end;
+
+            z-index: 20;
+        }
+
+
+        .project-left {
+
+            display: flex;
+
+            align-items: flex-end;
+
+            gap: 28px;
+        }
+
+
+        .project-number {
+
+            font-size: 11px;
+
+            color: #999;
+
+            letter-spacing: .12em;
+        }
+
+
+        .project-name {
+
+            font-size: 18px;
+
+            letter-spacing: -.025em;
+
+            font-weight: 400;
+        }
+
+
+        .project-category {
+
+            margin-top: 5px;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .16em;
+
+            color: #888;
+        }
+
+
+        .project-year {
+
+            font-size: 10px;
+
+            letter-spacing: .14em;
+
+            color: #888;
+        }
+
+
+        /* =========================================
+           PROGRESS
+        ========================================= */
+
+        .progress {
+
+            position: absolute;
+
+            right: 5vw;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            z-index: 20;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .progress-line {
+
+            width: 2px;
+
+            height: 32px;
+
+            background: #ddd;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .progress-line::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: #111;
+
+            transform:
+                translateY(-100%);
+
+            transition:
+                transform .5s ease;
+        }
+
+        .progress-line.active::after {
+            transform:
+                translateY(0);
+        }
+
+
+        /* =========================================
+           SIDE LABEL
+        ========================================= */
+
+        .side-label {
+
+            position: absolute;
+
+            left: 5vw;
+
+            bottom: 48px;
+
+            writing-mode:
+                vertical-rl;
+
+            transform:
+                rotate(180deg);
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .18em;
+
+            color: #999;
+
+            z-index: 20;
+        }
+
+
+        /* =========================================
+           FULLSCREEN
+        ========================================= */
+
+        .fullscreen {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: #000;
+
+            z-index: 1000;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity .5s ease;
+        }
+
+        .fullscreen.active {
+
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+        .fullscreen video {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+        }
+
+        .close-video {
+
+            position: absolute;
+
+            top: 30px;
+            right: 35px;
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255, 255, 255, .4);
+
+            background:
+                rgba(0, 0, 0, .25);
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            z-index: 5;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            .work-section {
+                height: auto;
+            }
+
+            .work-sticky {
+
+                position: relative;
+
+                height: auto;
+
+                min-height: 100vh;
+
+                padding:
+                    28px 20px 70px;
+            }
+
+
+            .header-right {
+                display: none;
+            }
+
+
+            .work-title {
+
+                position: relative;
+
+                top: auto;
+                left: auto;
+
+                margin-top: 70px;
+
+                font-size: 64px;
+
+                line-height: .86;
+            }
+
+
+            .video-area {
+
+                position: relative;
+
+                left: auto;
+                top: auto;
+
+                transform: none;
+
+                width: 100%;
+
+                height: 60vh;
+
+                margin-top: 55px;
+            }
+
+
+            .project-info {
+
+                position: relative;
+
+                left: auto;
+                bottom: auto;
+
+                width: 100%;
+
+                transform: none;
+
+                margin-top: 18px;
+            }
+
+
+            .project-left {
+
+                gap: 15px;
+            }
+
+
+            .project-name {
+                font-size: 15px;
+            }
+
+
+            .progress,
+            .side-label,
+            .watch-cursor {
+                display: none;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+     VIDEO SHOWCASE
+========================================= -->
+
+    <section class="work-section" id="work">
+
+        <div class="work-sticky">
+
+
+            <!-- HEADER -->
+
+            <header class="work-header">
+
+                <div class="eyebrow">
+                    Selected Work
+                </div>
+
+                <div class="header-right">
+                    Films, campaigns and visual
+                    experiences created for brands
+                    we believe in.
+                </div>
+
+            </header>
+
+
+            <!-- TITLE -->
+
+            <h2 class="work-title">
+
+                <span>Stories</span>
+                <span>in motion.</span>
+
+            </h2>
+
+
+            <!-- VIDEO AREA -->
+
+            <div class="video-area" id="videoArea">
+
+                <!-- VIDEO 01 -->
+                <div class="video-slide active" data-index="0" data-name="DEXZE Home" data-category="Brand Experience"
+                    data-year="2026">
+                    <video src="videos/vid1.mp4" muted loop playsinline autoplay preload="auto"></video>
+                    <div class="video-gradient"></div>
+                </div>
+
+                <!-- VIDEO 02 -->
+                <div class="video-slide" data-index="1" data-name="UNO CHA Commercial" data-category="Brand Commercial"
+                    data-year="2026">
+                    <video src="videos/vid2.mp4" muted loop playsinline preload="auto"></video>
+                    <div class="video-gradient"></div>
+                </div>
+
+                <!-- VIDEO 03 -->
+                <div class="video-slide" data-index="2" data-name="4K Motion Graphic" data-category="Ultra HD Motion"
+                    data-year="2026">
+                    <video src="videos/vid3.mp4" muted loop playsinline preload="auto"></video>
+                    <div class="video-gradient"></div>
+                </div>
+
+                <!-- VIDEO 04 -->
+                <div class="video-slide" data-index="3" data-name="Cinematic Animation" data-category="3D Animation"
+                    data-year="2026">
+                    <video src="videos/vid4.mp4" muted loop playsinline preload="auto"></video>
+                    <div class="video-gradient"></div>
+                </div>
+
+                <!-- VIDEO 05 -->
+                <div class="video-slide" data-index="4" data-name="WhatsApp Showcase" data-category="Motion Design"
+                    data-year="2026">
+                    <video src="videos/vid5.mp4" muted loop playsinline preload="auto"></video>
+                    <div class="video-gradient"></div>
+                </div>
+
+                <!-- VIDEO 06 -->
+                <div class="video-slide" data-index="5" data-name="Showcase Reel" data-category="Visual Design"
+                    data-year="2026">
+                    <video src="videos/vid6.mp4" muted loop playsinline preload="auto"></video>
+                    <div class="video-gradient"></div>
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+             PROJECT INFORMATION
+        ================================= -->
+
+            <div class="project-info">
+
+
+                <div class="project-left">
+
+                    <div class="project-number" id="projectNumber">
+                        01
+                    </div>
+
+
+                    <div>
+
+                        <div class="project-name" id="projectName">
+                            DEXZE Home
+                        </div>
+
+                        <div class="project-category" id="projectCategory">
+                            Brand Experience
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-year" id="projectYear">
+                    2026
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================
+             SIDE LABEL
+        ================================= -->
+
+            <div class="side-label">
+                Scroll to explore
+            </div>
+
+
+            <!-- =================================
+             PROGRESS
+        ================================= -->
+
+            <div class="progress">
+
+                <div class="progress-line active"></div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-line"></div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+     CUSTOM CURSOR
+========================================= -->
+
+    <div class="watch-cursor" id="watchCursor">
+        Watch
+    </div>
+
+
+
+    <!-- =========================================
+     FULLSCREEN VIDEO
+========================================= -->
+
+    <div class="fullscreen" id="fullscreen">
+
+        <button class="close-video" id="closeVideo">
+            ×
+        </button>
+
+        <video id="fullscreenVideo" controls playsinline></video>
+
+    </div>
+
+
+
+    <script>
+
+        /* =========================================
+           GSAP SETUP
+        ========================================= */
+
+        gsap.registerPlugin(ScrollTrigger);
+
+
+        /* =========================================
+           ELEMENTS
+        ========================================= */
+
+        const section =
+            document.querySelector(".work-section");
+
+        const slides =
+            document.querySelectorAll(".video-slide");
+
+        const progressLines =
+            document.querySelectorAll(".progress-line");
+
+        const projectName =
+            document.getElementById("projectName");
+
+        const projectCategory =
+            document.getElementById("projectCategory");
+
+        const projectNumber =
+            document.getElementById("projectNumber");
+
+        const projectYear =
+            document.getElementById("projectYear");
+
+        const videoArea =
+            document.getElementById("videoArea");
+
+
+        let currentSlide = 0;
+
+
+        /* =========================================
+           SHOW SLIDE
+        ========================================= */
+
+        function showSlide(index) {
+            if (index === currentSlide)
+                return;
+
+            const oldSlide = slides[currentSlide];
+            const newSlide = slides[index];
+            const isNext = index > currentSlide;
+
+            /* NEW VIDEO PLAYBACK */
+            const newVideo = newSlide.querySelector("video");
+            if (newVideo) {
+                newVideo.muted = true;
+                newVideo.play().catch(() => {});
+            }
+
+            /* OLD SLIDE OUT */
+            gsap.killTweensOf(oldSlide);
+            gsap.to(oldSlide, {
+                xPercent: isNext ? -110 : 110,
+                scale: .94,
+                opacity: 0,
+                filter: "blur(8px)",
+                duration: .85,
+                ease: "power4.inOut",
+                onComplete: () => {
+                    oldSlide.classList.remove("active");
+                }
+            });
+
+            /* NEW SLIDE IN */
+            gsap.killTweensOf(newSlide);
+            newSlide.classList.add("active");
+            gsap.fromTo(newSlide,
+                {
+                    xPercent: isNext ? 110 : -110,
+                    scale: .94,
+                    opacity: 0,
+                    filter: "blur(8px)",
+                    zIndex: 10
+                },
+                {
+                    xPercent: 0,
+                    scale: 1,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.0,
+                    ease: "power4.out"
+                }
+            );
+
+            /* INFORMATION */
+            const name = newSlide.dataset.name;
+            const category = newSlide.dataset.category;
+            const year = newSlide.dataset.year;
+
+            gsap.to(
+                [projectName, projectCategory, projectNumber, projectYear],
+                {
+                    opacity: 0,
+                    y: 10,
+                    duration: .2,
+                    onComplete: () => {
+                        projectName.textContent = name;
+                        projectCategory.textContent = category;
+                        projectNumber.textContent = String(index + 1).padStart(2, "0");
+                        projectYear.textContent = year;
+
+                        gsap.to(
+                            [projectName, projectCategory, projectNumber, projectYear],
+                            {
+                                opacity: 1,
+                                y: 0,
+                                duration: .35,
+                                ease: "power2.out"
+                            }
+                        );
+                    }
+                }
+            );
+
+            /* PROGRESS */
+            progressLines.forEach((line, i) => {
+                line.classList.toggle("active", i === index);
+            });
+
+            currentSlide = index;
+        }
+
+
+        /* =========================================
+           SCROLL CONTROL
+        ========================================= */
+
+        ScrollTrigger.create({
+            trigger: section,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            onUpdate: self => {
+                const progress = self.progress;
+
+                let index = Math.floor(progress * slides.length);
+
+                if (index >= slides.length) {
+                    index = slides.length - 1;
+                }
+
+                if (index !== currentSlide) {
+                    showSlide(index);
+                }
+
+                /* Subtle video scale */
+                const active = slides[currentSlide];
+                const video = active.querySelector("video");
+                if (video) {
+                    gsap.to(video, {
+                        scale: 1.02 - progress * .015,
+                        duration: .5,
+                        overwrite: true
+                    });
+                }
+            }
+        });
+
+
+        /* =========================================
+           START & PRELOAD ALL VIDEOS
+        ========================================= */
+
+        function startAllVideos() {
+            slides.forEach(s => {
+                const v = s.querySelector("video");
+                if (v) {
+                    v.muted = true;
+                    v.playsInline = true;
+                    v.loop = true;
+                    v.play().catch(() => {});
+                }
+            });
+        }
+
+        startAllVideos();
+        window.addEventListener("DOMContentLoaded", startAllVideos);
+        window.addEventListener("click", startAllVideos, { once: true });
+        window.addEventListener("touchstart", startAllVideos, { once: true });
+        window.addEventListener("scroll", startAllVideos, { once: true });
+
+
+        /* =========================================
+           CUSTOM CURSOR
+        ========================================= */
+
+        const cursor = document.getElementById("watchCursor");
+
+        window.addEventListener("mousemove", e => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: .35,
+                ease: "power3.out"
+            });
+        });
+
+        videoArea.addEventListener("mouseenter", () => {
+            gsap.to(cursor, {
+                scale: 1,
+                duration: .35,
+                ease: "power3.out"
+            });
+        });
+
+        videoArea.addEventListener("mouseleave", () => {
+            gsap.to(cursor, {
+                scale: 0,
+                duration: .3
+            });
+        });
+
+
+        /* =========================================
+           CLICK VIDEO → FULLSCREEN
+        ========================================= */
+
+        const fullscreen = document.getElementById("fullscreen");
+        const fullscreenVideo = document.getElementById("fullscreenVideo");
+        const closeVideo = document.getElementById("closeVideo");
+
+        videoArea.addEventListener("click", () => {
+            const active = slides[currentSlide];
+            const video = active.querySelector("video");
+            if (!video) return;
+
+            const src = video.currentSrc || video.src || (video.querySelector("source") ? video.querySelector("source").src : "");
+            fullscreenVideo.src = src;
+            fullscreen.classList.add("active");
+            fullscreenVideo.currentTime = video.currentTime || 0;
+            fullscreenVideo.muted = false;
+            fullscreenVideo.play().catch(() => {
+                fullscreenVideo.muted = true;
+                fullscreenVideo.play().catch(() => {});
+            });
+        });
+
+        closeVideo.addEventListener("click", () => {
+            fullscreenVideo.pause();
+            fullscreen.classList.remove("active");
+        });
+
+
+        /* =========================================
+           ESCAPE FULLSCREEN
+        ========================================= */
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                fullscreenVideo.pause();
+                fullscreen.classList.remove("active");
+            }
+        });
+
+
+    </script>
+
+</body>
+
+</html>
