@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Video Showcase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f5;
+            color: #111;
+        }
+
+        /* =========================
+       VIDEO SHOWCASE SECTION
+    ========================= */
+
+        .video-showcase {
+            position: relative;
+            min-height: 100vh;
+            padding: 140px 5vw 180px;
+            overflow: hidden;
+        }
+
+        /* Header */
+
+     .showcase-header {
+    width: 82%;
+    margin: 0 auto 55px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.showcase-title {
+    font-size: clamp(42px, 5vw, 78px);
+    font-weight: 400;
+
+    line-height: .92;
+
+    letter-spacing: -.065em;
+
+    max-width: 700px;
+}
+
+        .eyebrow {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #777;
+            margin-bottom: 18px;
+        }
+
+        .showcase-title {
+            font-size: clamp(48px, 7vw, 110px);
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: -0.07em;
+            max-width: 850px;
+        }
+
+        .showcase-intro {
+            width: 230px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #666;
+        }
+
+
+        /* =========================
+       MAIN VIDEO
+    ========================= */
+
+        .video-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            height: 72vh;
+            min-height: 600px;
+            margin: 0 auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* MAIN VIDEO */
+
+        .main-video-wrapper {
+            position: relative;
+
+            width: 82%;
+            height: 82%;
+
+            overflow: hidden;
+
+            border-radius: 3px;
+
+            background: #ddd;
+
+            transform: scale(.94);
+            opacity: .7;
+
+            transition:
+                transform 1.1s cubic-bezier(.16, 1, .3, 1),
+                opacity .8s ease;
+        }
+
+        .main-video-wrapper.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+
+        .main-video {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transform: scale(1.02);
+
+            transition:
+                transform 1.5s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .main-video-wrapper:hover .main-video {
+            transform: scale(1.055);
+        }
+
+
+        /* =================================
+   FLOATING VIDEO / IMAGE CARDS
+================================= */
+
+        .floating-project {
+            position: absolute;
+
+            overflow: hidden;
+
+            background: #fff;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, .12);
+
+            z-index: 5;
+
+            transition:
+                transform .8s cubic-bezier(.16, 1, .3, 1),
+                box-shadow .5s ease;
+        }
+
+
+        .floating-project img {
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            transition:
+                transform 1s cubic-bezier(.16, 1, .3, 1);
+        }
+
+
+        /* LEFT CARD */
+
+        .floating-project.one {
+
+            width: 210px;
+            height: 145px;
+
+            left: 1%;
+            top: 17%;
+
+            transform:
+                translateY(0) rotate(-4deg);
+        }
+
+
+        /* RIGHT CARD */
+
+        .floating-project.two {
+
+            width: 165px;
+            height: 225px;
+
+            right: 1%;
+            bottom: 16%;
+
+            transform:
+                translateY(0) rotate(4deg);
+        }
+
+
+        /* BOTTOM CARD */
+
+        .floating-project.three {
+
+            width: 190px;
+            height: 125px;
+
+            left: 12%;
+            bottom: 0%;
+
+            transform:
+                translateY(0) rotate(3deg);
+        }
+
+
+        .floating-project:hover {
+            z-index: 20;
+
+            box-shadow:
+                0 35px 90px rgba(0, 0, 0, .18);
+
+            transform:
+                translateY(-12px) rotate(0deg) scale(1.05);
+        }
+
+
+        .floating-project:hover img {
+            transform: scale(1.08);
+        }
+
+
+        /* =================================
+   PROJECT INFO
+================================= */
+
+        .project-info {
+
+            position: relative;
+
+            width: 82%;
+
+            margin: -4px auto 0;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            z-index: 10;
+        }
+
+
+        .project-name {
+
+            font-size: 18px;
+
+            font-weight: 400;
+
+            letter-spacing: -.025em;
+        }
+
+
+        .project-type {
+
+            margin-top: 6px;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .16em;
+
+            color: #888;
+        }
+
+
+        .project-number {
+
+            font-size: 10px;
+
+            letter-spacing: .16em;
+
+            color: #777;
+        }
+
+        .main-video-wrapper {
+            position: relative;
+            width: min(1100px, 90%);
+            height: 100%;
+            overflow: hidden;
+            border-radius: 2px;
+            background: #ddd;
+
+            transform: scale(0.92);
+            opacity: 0.75;
+
+            transition:
+                transform 1.2s cubic-bezier(.16, 1, .3, 1),
+                opacity 1s ease;
+        }
+
+        .main-video-wrapper.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .main-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+
+            transition:
+                transform 1.4s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .main-video-wrapper:hover .main-video {
+            transform: scale(1.04);
+        }
+
+
+        /* =========================
+       VIDEO OVERLAY
+    ========================= */
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            pointer-events: none;
+        }
+
+        .watch-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.92);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+
+            transform: scale(0);
+            transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .main-video-wrapper:hover .watch-circle {
+            transform: scale(1);
+        }
+
+
+        /* =========================
+       PROJECT INFO
+    ========================= */
+
+        .project-info {
+            width: min(1100px, 90%);
+            margin: 24px auto 0;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            transition: opacity .4s ease;
+        }
+
+        .project-name {
+            font-size: 17px;
+            letter-spacing: -0.02em;
+        }
+
+        .project-type {
+            margin-top: 5px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            color: #888;
+        }
+
+        .project-number {
+            font-size: 11px;
+            letter-spacing: .15em;
+            color: #888;
+        }
+
+
+        /* =========================
+       FLOATING PROJECT CARDS
+    ========================= */
+
+        .floating-project {
+            position: absolute;
+
+            width: 190px;
+            height: 130px;
+
+            overflow: hidden;
+
+            background: #fff;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .12);
+
+            transition:
+                transform .7s cubic-bezier(.16, 1, .3, 1),
+                opacity .5s ease;
+        }
+
+        .floating-project img,
+        .floating-project video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .floating-project:hover img,
+        .floating-project:hover video {
+            transform: scale(1.08);
+        }
+
+        .floating-project.one {
+            top: 8%;
+            left: 2%;
+
+            transform: rotate(-5deg);
+        }
+
+        .floating-project.two {
+            right: 0%;
+            top: 25%;
+
+            transform: rotate(4deg);
+        }
+
+        .floating-project.three {
+            left: 8%;
+            bottom: 4%;
+
+            transform: rotate(3deg);
+        }
+
+        .floating-project:hover {
+            transform:
+                rotate(0deg) scale(1.08);
+            z-index: 5;
+        }
+
+
+        /* =========================
+       BOTTOM NAVIGATION
+    ========================= */
+
+        .project-navigation {
+            width: min(1100px, 90%);
+            margin: 70px auto 0;
+
+            display: flex;
+            justify-content: space-between;
+
+            border-top: 1px solid #ddd;
+            padding-top: 18px;
+        }
+
+        .nav-project {
+            display: flex;
+            gap: 35px;
+
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+
+            cursor: pointer;
+
+            transition: opacity .3s ease;
+        }
+
+        .nav-project:hover {
+            opacity: .45;
+        }
+
+        .nav-project.active {
+            opacity: 1;
+        }
+
+        .nav-index {
+            color: #999;
+        }
+
+
+        /* =========================
+       BIG BACKGROUND NUMBER
+    ========================= */
+
+        .background-number {
+            position: absolute;
+
+            right: -30px;
+            bottom: 30px;
+
+            font-size: clamp(180px, 25vw, 420px);
+
+            line-height: .7;
+
+            color: rgba(0, 0, 0, .025);
+
+            pointer-events: none;
+
+            font-weight: 600;
+
+            letter-spacing: -.08em;
+        }
+
+
+        /* =========================
+       MOBILE
+    ========================= */
+
+        @media (max-width: 768px) {
+
+            .video-showcase {
+                padding: 90px 20px 100px;
+            }
+
+            .showcase-header {
+                display: block;
+                margin-bottom: 50px;
+            }
+
+            .showcase-title {
+                font-size: 56px;
+            }
+
+            .showcase-intro {
+                margin-top: 30px;
+                width: 100%;
+            }
+
+            .video-stage {
+                width: 100%;
+                height: 55vh;
+            }
+
+            .main-video-wrapper {
+                width: 100%;
+            }
+
+            .floating-project {
+                display: none;
+            }
+
+            .project-info {
+                width: 100%;
+            }
+
+            .project-navigation {
+                width: 100%;
+                overflow-x: auto;
+                gap: 35px;
+            }
+
+            .nav-project {
+                flex-shrink: 0;
+            }
+
+            .watch-circle {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+     VIDEO SHOWCASE
+===================================== -->
+
+    <section class="video-showcase">
+
+        <div class="background-number" id="backgroundNumber">
+            01
+        </div>
+
+
+        <!-- HEADER -->
+
+        <div class="showcase-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    Selected Work
+                </div>
+
+                <h2 class="showcase-title">
+                    We make<br>
+                    things move.
+                </h2>
+
+            </div>
+
+
+            <p class="showcase-intro">
+                A selection of films, campaigns
+                and visual experiences created
+                for brands we believe in.
+            </p>
+
+        </div>
+
+
+
+        <!-- VIDEO AREA -->
+
+        <div class="video-stage">
+
+
+            <!-- Floating video cards -->
+
+            <div class="floating-project one">
+
+                <video src="videos/6915856_Motion_Graphics_Motion_Graphic_3840x2160.mp4" autoplay muted loop playsinline preload="auto"></video>
+
+            </div>
+
+
+            <div class="floating-project two">
+
+                <video src="videos/7048791_Animation_Motion_Graphic_1280x720.mp4" autoplay muted loop playsinline preload="auto"></video>
+
+            </div>
+
+
+            <div class="floating-project three">
+
+                <video src="videos/WhatsApp%20Video%202026-08-20%20at%204.25.23%20PM.mp4" autoplay muted loop playsinline preload="auto"></video>
+
+            </div>
+
+
+
+            <!-- MAIN VIDEO -->
+
+            <div class="main-video-wrapper active" id="videoWrapper">
+
+                <video class="main-video" id="mainVideo" autoplay muted loop playsinline preload="auto"
+                    src="videos/dexze-home%20(2).mp4">
+                </video>
+
+
+                <div class="video-overlay">
+
+                    <div class="watch-circle">
+                        Watch
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROJECT INFORMATION -->
+
+        <div class="project-info">
+
+            <div>
+
+                <div class="project-name" id="projectName">
+                    DEXZE Home
+                </div>
+
+                <div class="project-type" id="projectType">
+                    Brand Film / 4K Motion
+                </div>
+
+            </div>
+
+
+            <div class="project-number" id="projectNumber">
+                01 / 04
+            </div>
+
+        </div>
+
+
+
+        <!-- PROJECT NAVIGATION -->
+
+        <div class="project-navigation">
+
+
+            <div class="nav-project active" data-video="videos/dexze-home (2).mp4" data-name="DEXZE Home"
+                data-type="Brand Film / 4K Motion" data-number="01">
+
+                <span class="nav-index">
+                    01
+                </span>
+
+                <span>
+                    DEXZE Home
+                </span>
+
+            </div>
+
+
+
+            <div class="nav-project" data-video="videos/Firefly A sleek, aesthetic commercial for -UNO CHA- sparkling beverage cans with a -0g Sugar - No Su.mp4" data-name="UNO CHA"
+                data-type="Commercial / 3D Product" data-number="02">
+
+                <span class="nav-index">
+                    02
+                </span>
+
+                <span>
+                    UNO CHA
+                </span>
+
+            </div>
+
+
+
+            <div class="nav-project" data-video="videos/6915856_Motion_Graphics_Motion_Graphic_3840x2160.mp4" data-name="4K Motion Graphic" data-type="Motion / Ultra HD"
+                data-number="03">
+
+                <span class="nav-index">
+                    03
+                </span>
+
+                <span>
+                    4K Motion Graphic
+                </span>
+
+            </div>
+
+
+
+            <div class="nav-project" data-video="videos/WhatsApp Video 2026-08-20 at 4.25.23 PM.mp4" data-name="WhatsApp Video" data-type="Motion / Showcase"
+                data-number="05">
+
+                <span class="nav-index">
+                    05
+                </span>
+
+                <span>
+                    WhatsApp Video
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <script>
+
+        const video = document.getElementById("mainVideo");
+        const wrapper = document.getElementById("videoWrapper");
+        const projectName = document.getElementById("projectName");
+        const projectType = document.getElementById("projectType");
+        const projectNumber = document.getElementById("projectNumber");
+        const backgroundNumber = document.getElementById("backgroundNumber");
+        const navigation = document.querySelectorAll(".nav-project");
+
+        // Force all videos to play
+        function startAllVideos() {
+            document.querySelectorAll("video").forEach(v => {
+                v.muted = true;
+                v.play().catch(() => {});
+            });
+        }
+        window.addEventListener("DOMContentLoaded", startAllVideos);
+        window.addEventListener("click", startAllVideos, { once: true });
+
+        navigation.forEach(item => {
+            item.addEventListener("click", () => {
+                const newVideo = item.dataset.video;
+                const newName = item.dataset.name;
+                const newType = item.dataset.type;
+                const newNumber = item.dataset.number;
+
+                /* Fade out */
+                wrapper.classList.remove("active");
+
+                setTimeout(() => {
+                    video.src = encodeURI(newVideo);
+                    video.muted = true;
+                    projectName.textContent = newName;
+                    projectType.textContent = newType;
+                    projectNumber.textContent = newNumber + " / 04";
+                    backgroundNumber.textContent = newNumber;
+
+                    video.load();
+                    video.play().catch(err => console.log("Main video play error:", err));
+
+                    /* Fade back in */
+                    wrapper.classList.add("active");
+                }, 300);
+
+                /* Navigation state */
+                navigation.forEach(nav => {
+                    nav.classList.remove("active");
+                });
+                item.classList.add("active");
+            });
+        });
+
+
+
+        /* =================================
+           PARALLAX FLOATING CARDS
+        ================================= */
+
+        const floatingCards =
+            document.querySelectorAll(".floating-project");
+
+
+        window.addEventListener("scroll", () => {
+
+            const section =
+                document.querySelector(".video-showcase");
+
+            const rect =
+                section.getBoundingClientRect();
+
+            const progress =
+                -rect.top / window.innerHeight;
+
+
+            floatingCards.forEach((card, index) => {
+
+                const speed =
+                    (index + 1) * 12;
+
+                const rotation =
+                    (index % 2 === 0 ? 1 : -1)
+                    * progress
+                    * 3;
+
+                card.style.transform =
+                    `translateY(${progress * speed}px)
+                 rotate(${rotation}deg)`;
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
