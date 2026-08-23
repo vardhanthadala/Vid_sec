@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Globe Demo</title>
+<style>
+  :root {
+    --bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* Card sized/proportioned to match the reference screenshot:
+     roughly 775px wide, globe filling most of the width and
+     bleeding off the bottom edge. */
+  .globe-card {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .globe-title {
+    position: absolute;
+    top: -12%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #111827, #9ca3af);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    white-space: pre-wrap;
+    z-index: 2;
+  }
+
+  /* Full globe, centered, nothing clipped off. */
+  canvas#globe {
+    width: 90%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    cursor: grab;
+  }
+
+  canvas#globe:active {
+    cursor: grabbing;
+  }
+
+  .globe-vignette {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 130%,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0)
+    );
+  }
+</style>
+</head>
+<body>
+
+  <div class="globe-card">
+    <canvas id="globe"></canvas>
+    <div class="globe-vignette"></div>
+  </div>
+
+  <script type="module">
+    import createGlobe from "https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm";
+
+    const canvas = document.getElementById("globe");
+    let phi = 0;
+    let width = 0;
+    let pointerInteracting = null;
+    let pointerInteractionMovement = 0;
+
+    const onResize = () => {
+      if (canvas) width = canvas.offsetWidth;
+    };
+    window.addEventListener("resize", onResize);
+    onResize();
+
+    const globe = createGlobe(canvas, {
+      devicePixelRatio: 2,
+      width: width * 2,
+      height: width * 2,
+      phi: 0,
+      theta: 0.3,
+      dark: 0,
+      diffuse: 0.4,
+      mapSamples: 16000,
+      mapBrightness: 1.2,
+      baseColor: [1, 1, 1],
+      markerColor: [251 / 255, 100 / 255, 21 / 255],
+      glowColor: [1, 1, 1],
+      markers: [
+        { location: [14.5995, 120.9842], size: 0.03 },
+        { location: [19.076, 72.8777], size: 0.1 },
+        { location: [23.8103, 90.4125], size: 0.05 },
+        { location: [30.0444, 31.2357], size: 0.07 },
+        { location: [39.9042, 116.4074], size: 0.08 },
+        { location: [-23.5505, -46.6333], size: 0.1 },
+        { location: [19.4326, -99.1332], size: 0.1 },
+        { location: [40.7128, -74.006], size: 0.1 },
+        { location: [34.6937, 135.5022], size: 0.05 },
+        { location: [41.0082, 28.9784], size: 0.06 },
+      ],
+      onRender: (state) => {
+        if (!pointerInteracting) {
+          phi += 0.005;
+        }
+        state.phi = phi + pointerInteractionMovement;
+        state.width = width * 2;
+        state.height = width * 2;
+      },
+    });
+
+    // optional drag-to-rotate interaction
+    canvas.addEventListener("pointerdown", (e) => {
+      pointerInteracting = e.clientX - pointerInteractionMovement;
+      canvas.style.cursor = "grabbing";
+    });
+    window.addEventListener("pointerup", () => {
+      pointerInteracting = null;
+      canvas.style.cursor = "grab";
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (pointerInteracting !== null) {
+        const delta = e.clientX - pointerInteracting;
+        pointerInteractionMovement = delta * 0.005;
+      }
+    });
+
+    setTimeout(() => (canvas.style.opacity = "1"), 0);
+  </script>
+
+</body>
+</html>
